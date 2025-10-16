@@ -2,12 +2,20 @@ package org.example.smarthomecontrolsystem;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
 
 @SpringBootApplication
 public class SmartHomeControlSystemApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(SmartHomeControlSystemApplication.class, args);
+        ApplicationContext context = SpringApplication.run(SmartHomeControlSystemApplication.class, args);
+        var smartHomeController = context.getBean(SmartHomeController.class);
+
+        smartHomeController.activateDevice();
+        smartHomeController.displayStatus();
+
+        smartHomeController.deactivateDevice();
+        smartHomeController.displayStatus();
     }
 
 }
