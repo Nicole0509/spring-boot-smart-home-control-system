@@ -15,7 +15,8 @@ public class Lights implements SmartDevice {
 
     @Override
     public boolean turnOff() {
-        return this.isOn = false;
+        this.isOn = false;
+        return true;
     }
 
     @Override

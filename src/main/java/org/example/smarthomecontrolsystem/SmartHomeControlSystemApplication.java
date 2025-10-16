@@ -16,6 +16,11 @@ public class SmartHomeControlSystemApplication {
 
         smartHomeController.deactivateDevice();
         smartHomeController.displayStatus();
+
+        smartHomeController.setDevice(new SecurityCamera());
+        smartHomeController.displayStatus();
+        smartHomeController.activateDevice();
+        smartHomeController.displayStatus();
     }
 
 }
