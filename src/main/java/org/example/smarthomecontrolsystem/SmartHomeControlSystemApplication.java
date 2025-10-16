@@ -21,6 +21,9 @@ public class SmartHomeControlSystemApplication {
         smartHomeController.displayStatus();
         smartHomeController.activateDevice();
         smartHomeController.displayStatus();
+
+        smartHomeController.setDevice(new AirConditioners());
+        smartHomeController.displayStatus();
     }
 
 }
