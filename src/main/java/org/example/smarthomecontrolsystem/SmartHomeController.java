@@ -1,28 +1,43 @@
 package org.example.smarthomecontrolsystem;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class SmartHomeController {
-    private SmartDevice device;
+//    private SmartDevice device;
+    private List<SmartDevice> devices;
 
-    public  SmartHomeController(SmartDevice device) {
-        this.setDevice(device);
+//    @Autowired
+//    public  SmartHomeController(SmartDevice device) {
+//        this.setDevice(device);
+//    }
+
+    private SmartHomeController(List<SmartDevice> devices) {
+        this.devices = devices;
     }
 
-    public void activateDevice(){;
-        System.out.println("Device activated : " + device.turnOn());
+    public void activateDevice(){
+        for (SmartDevice device : devices) {
+            device.turnOn();
+        }
+
+        System.out.println("All devices were activated successfully!");
     }
 
     public void deactivateDevice(){
-        System.out.println("Device deactivated : " + device.turnOff());
+        for (SmartDevice device : devices) {
+            device.turnOff();
+        }
+        System.out.println("All devices were deactivated successfully!");
     }
 
     public void displayStatus(){
-        System.out.println("Device Status: " + device.getStatus());
+        for (SmartDevice device : devices) {
+            System.out.println("Device Status: " + device.getStatus());
+        }
     }
 
-    public void setDevice(SmartDevice device) {
-        this.device = device;
-    }
 }
